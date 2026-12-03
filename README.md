@@ -1,13 +1,21 @@
-# Prototipo de Mesa de Partes y Plataforma - Caja Arequipa (Agencia Cajamarca)
+# Prototipo de Mesa de Partes Digital - Caja Arequipa (Agencia Cajamarca)
 
-**Curso:** Fundamentos de Programacion (CIIN1205P) - UPN Cajamarca  
-**Docente:** Ing. Frank Diaz Cabellos  
+**Curso:** Fundamentos de Programacion (`CIIN1205P`) - UPN Cajamarca  
+**Docente:** Ing. Frank Jhonatan Diaz Cabellos  
+**Estudiante:** Leonardo Pereda, Anthony Jhordan (100% individual)  
 **Caso de Estudio:** Modulo de Recepcion de Reclamos, Requerimientos y Solicitudes Escritas (Jr. Comercio Nro. 560, Cajamarca).
 
-## Descripcion del Problema
-Actualmente el registro del Libro de Reclamaciones (`LR CK2 000001`) y solicitudes en Formato Multiple conlleva un tiempo promedio de 12.94 minutos por atencion debido al llenado manual y busqueda fisica en archivadores de palanca.
+## Arquitectura Modular (Tema 6)
+- `main.py`: Orquestador principal y bucle de menu (7 opciones).
+- `validaciones.py`: Normalizacion de cadenas, validacion de DNI/montos y generacion correlativa `EXP-XXXX`.
+- `persistencia.py`: Lectura y escritura en archivo plano `expedientes_caja.txt` delimitado por `|`.
+- `operaciones_arreglos.py`: Busqueda lineal `O(n)`, ordenamiento Burbuja sincronizado y conteo recursivo de estados.
+- `interfaz_consola.py`: Capa de presentacion e interaccion en consola.
+- `tests_prototipo.py`: Suite de pruebas automatizadas (`CP-01` a `CP-05`).
+- `Sistema_Mesa_Partes_Caja_Arequipa.psc`: Pseudocodigo completo en perfil estricto UPN para PSeInt.
 
-## Especificacion E-P-S (Entrada - Proceso - Salida)
-- **Entradas:** DNI (8 digitos), Nombre del cliente, Tipo de tramite (1: Reclamo, 2: Requerimiento CNA, 3: Solicitud), Monto en soles, Prioridad (1-3) y Estado.
-- **Procesos:** Validacion de datos, almacenamiento en arreglos paralelos, persistencia en archivo de texto, busqueda lineal y ordenamiento burbuja.
-- **Salidas:** Comprobante en consola, reportes ordenados y archivo `expedientes_caja.txt`.
+## Ejecucion y Pruebas
+```bash
+python main.py
+python -m unittest tests_prototipo.py -v
+```
