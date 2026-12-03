@@ -6,70 +6,13 @@
 # Modulo: Plataforma de Atencion al Usuario (Reclamos y Solicitudes Escritas)
 # ==============================================================================
 
-import os
-
-ARCHIVO_DATOS = "expedientes_caja.txt"
-
-def validar_dni(dni_texto):
-    """Verifica que el DNI tenga exactamente 8 digitos numericos."""
-    dni_limpio = dni_texto.strip()
-    return len(dni_limpio) == 8 and dni_limpio.isdigit()
-
-def obtener_nombre_prioridad(nivel):
-    """Convierte el nivel numerico de prioridad a texto descriptivo."""
-    if nivel == 1:
-        return "1-ALTA (Reclamo SBS)"
-    elif nivel == 2:
-        return "2-MEDIA (Solicitud)"
-    else:
-        return "3-BAJA (Requerimiento)"
-
-def guardar_en_archivo(codigos, dnis, nombres, tipos, montos, prioridades, estados):
-    """Guarda todos los registros de los arreglos paralelos en el archivo plano."""
-    try:
-        with open(ARCHIVO_DATOS, "w", encoding="utf-8") as archivo:
-            for i in range(len(codigos)):
-                linea = f"{codigos[i]}|{dnis[i]}|{nombres[i]}|{tipos[i]}|{montos[i]:.2f}|{prioridades[i]}|{estados[i]}\n"
-                archivo.write(linea)
-    except IOError as error:
-        print(f"\n[ERROR DE ARCHIVO] No se pudo guardar la informacion: {error}")
-
-def cargar_desde_archivo(codigos, dnis, nombres, tipos, montos, prioridades, estados):
-    """Carga los expedientes previos desde el archivo de texto al iniciar el programa."""
-    if not os.path.exists(ARCHIVO_DATOS):
-        datos_semilla = [
-            ("EXP-0001", "71458923", "QUISPE ROJAS MARIA ELENA", "RECLAMO LIBRO", 450.00, 1, "PENDIENTE"),
-            ("EXP-0002", "42896514", "SANCHEZ DIAZ CARLOS ALBERTO", "REQUERIMIENTO CNA", 0.00, 3, "EN PROCESO"),
-            ("EXP-0003", "73910482", "VASQUEZ TORRES LUCIA FERNANDA", "SOLICITUD EXCESO PAGO", 85.50, 2, "PENDIENTE"),
-            ("EXP-0004", "18234567", "MENDOZA CHAVEZ JORGE LUIS", "RECLAMO LIBRO", 1200.00, 1, "ATENDIDO")
-        ]
-        for reg in datos_semilla:
-            codigos.append(reg[0])
-            dnis.append(reg[1])
-            nombres.append(reg[2])
-            tipos.append(reg[3])
-            montos.append(reg[4])
-            prioridades.append(reg[5])
-            estados.append(reg[6])
-        guardar_en_archivo(codigos, dnis, nombres, tipos, montos, prioridades, estados)
-        return
-
-    try:
-        with open(ARCHIVO_DATOS, "r", encoding="utf-8") as archivo:
-            for linea in archivo:
-                linea = linea.strip()
-                if linea != "":
-                    partes = linea.split("|")
-                    if len(partes) == 7:
-                        codigos.append(partes[0])
-                        dnis.append(partes[1])
-                        nombres.append(partes[2])
-                        tipos.append(partes[3])
-                        montos.append(float(partes[4]))
-                        prioridades.append(int(partes[5]))
-                        estados.append(partes[6])
-    except Exception as error:
-        print(f"\n[AVISO] Error al leer el archivo de datos: {error}")
+from archivo_datos import (
+    validar_dni,
+    obtener_nombre_prioridad,
+    guardar_en_archivo,
+    cargar_desde_archivo,
+    intercambiar_registros,
+)
 
 def registrar_expediente(codigos, dnis, nombres, tipos, montos, prioridades, estados):
     """Solicita y valida los datos de un nuevo tramite y lo agrega a los arreglos."""
@@ -149,7 +92,7 @@ def registrar_expediente(codigos, dnis, nombres, tipos, montos, prioridades, est
     estados.append(estado_inicial)
 
     guardar_en_archivo(codigos, dnis, nombres, tipos, montos, prioridades, estados)
-    print(f"\n[EXITO] Expediente {nuevo_codigo} registrado y respaldado en '{ARCHIVO_DATOS}'.")
+    print(f"\n[EXITO] Expediente {nuevo_codigo} registrado y respaldado en archivo.")
 
 def mostrar_tabla_expedientes(codigos, dnis, nombres, tipos, montos, prioridades, estados):
     """Imprime en consola el listado completo de expedientes en formato tabular."""
@@ -195,16 +138,6 @@ def buscar_expediente(codigos, dnis, nombres, tipos, montos, prioridades, estado
         print(f"[SIN RESULTADOS] No se encontro ningun expediente asociado a '{criterio}'.")
     else:
         print(f"[RESUMEN] Se localizaron {encontrados} coincidencia(s).")
-
-def intercambiar_registros(codigos, dnis, nombres, tipos, montos, prioridades, estados, i, j):
-    """Intercambia simultaneamente los elementos en las posiciones i y j de las 7 listas paralelas."""
-    codigos[i], codigos[j] = codigos[j], codigos[i]
-    dnis[i], dnis[j] = dnis[j], dnis[i]
-    nombres[i], nombres[j] = nombres[j], nombres[i]
-    tipos[i], tipos[j] = tipos[j], tipos[i]
-    montos[i], montos[j] = montos[j], montos[i]
-    prioridades[i], prioridades[j] = prioridades[j], prioridades[i]
-    estados[i], estados[j] = estados[j], estados[i]
 
 def ordenar_burbuja(codigos, dnis, nombres, tipos, montos, prioridades, estados, modo):
     """Implementa el algoritmo Bubble Sort sincronizado sobre los arreglos paralelos."""
