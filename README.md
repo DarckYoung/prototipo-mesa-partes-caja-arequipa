@@ -1,21 +1,21 @@
-# Prototipo de Mesa de Partes Digital - Caja Arequipa (Agencia Cajamarca)
+# Mesa de Partes Digital v2.0 - Caja Arequipa (Agencia Cajamarca)
 
-**Curso:** Fundamentos de Programacion (`CIIN1205P`) - UPN Cajamarca  
-**Docente:** Ing. Frank Jhonatan Diaz Cabellos  
-**Estudiante:** Leonardo Pereda, Anthony Jhordan (100% individual)  
-**Caso de Estudio:** Modulo de Recepcion de Reclamos, Requerimientos y Solicitudes Escritas (Jr. Comercio Nro. 560, Cajamarca).
+Arquitectura modular escalable a costo cero orientada a resolver las observaciones de seguridad, validacion formal y trazabilidad:
 
-## Arquitectura Modular (Tema 6)
-- `main.py`: Orquestador principal y bucle de menu (7 opciones).
-- `validaciones.py`: Normalizacion de cadenas, validacion de DNI/montos y generacion correlativa `EXP-XXXX`.
-- `persistencia.py`: Lectura y escritura en archivo plano `expedientes_caja.txt` delimitado por `|`.
-- `operaciones_arreglos.py`: Busqueda lineal `O(n)`, ordenamiento Burbuja sincronizado y conteo recursivo de estados.
-- `interfaz_consola.py`: Capa de presentacion e interaccion en consola.
-- `tests_prototipo.py`: Suite de pruebas automatizadas (`CP-01` a `CP-05`).
-- `Sistema_Mesa_Partes_Caja_Arequipa.psc`: Pseudocodigo completo en perfil estricto UPN para PSeInt.
+- `validacion_formal.py`: Reglas `re.compile` declarativas y Maquina de Estados Finitos (AFD) para el ciclo de vida del expediente.
+- `seguridad.py`: Cifrado autenticado (`PBKDF2-HMAC-SHA256` + flujo CTR + HMAC), hash de contraseñas y control de acceso por roles (RBAC).
+- `modelos.py`: Entidad `Expediente` bajo enfoque sistemico E-P-S.
+- `repositorio_sqlite.py`: Persistencia en SQLite cifrado (`expedientes_caja_v2.db`) y bitacora de auditoria exclusiva para administradores.
+- `interfaz_eventos.py`: Login RBAC e interfaz grafica por eventos (`tkinter`/`ttk`).
+- `tests_v2.py`: Pruebas unitarias de regex, AFD, RBAC, cifrado y SQLite.
+
+## Credenciales iniciales de prueba (cambiar en produccion)
+- **ADMIN:** `admin` / `AdminCaja#2026` (acceso total, DNI completo y auditoria de BD)
+- **OPERADOR:** `plataforma` / `Operador#2026` (registro, busqueda y cambio de estado; DNI enmascarado)
+- **CONSULTA:** `auditor` / `Consulta#2026` (solo lectura con DNI enmascarado)
 
 ## Ejecucion y Pruebas
 ```bash
 python main.py
-python -m unittest tests_prototipo.py -v
+python -m unittest tests_v2.py -v
 ```
